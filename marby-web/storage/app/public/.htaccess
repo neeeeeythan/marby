@@ -1,0 +1,7 @@
+# Uploaded files are images only. Never run scripts from this folder, even if one gets uploaded.
+<FilesMatch "\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>

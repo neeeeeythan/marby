@@ -1,0 +1,44 @@
+{
+  "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-wght-normal.woff2": {
+    "file": "assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+    "src": "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2": {
+    "file": "assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+    "src": "node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/fraunces/files/fraunces-vietnamese-wght-normal.woff2": {
+    "file": "assets/fraunces-vietnamese-wght-normal-CnvboYUG.woff2",
+    "src": "node_modules/@fontsource-variable/fraunces/files/fraunces-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/karla/files/karla-latin-ext-wght-normal.woff2": {
+    "file": "assets/karla-latin-ext-wght-normal-Dq0rrjgs.woff2",
+    "src": "node_modules/@fontsource-variable/karla/files/karla-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/karla/files/karla-latin-wght-normal.woff2": {
+    "file": "assets/karla-latin-wght-normal-C3-ma4ov.woff2",
+    "src": "node_modules/@fontsource-variable/karla/files/karla-latin-wght-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-B3r9E0TR.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/fraunces-vietnamese-wght-normal-CnvboYUG.woff2",
+      "assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "assets/karla-latin-ext-wght-normal-Dq0rrjgs.woff2",
+      "assets/karla-latin-wght-normal-C3-ma4ov.woff2"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BIawfTuG.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
