@@ -6,11 +6,11 @@
     <div x-show="teaser && ! open" x-cloak
          x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-2 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
          x-transition:leave="transition duration-150 ease-in" x-transition:leave-end="opacity-0"
-         class="fixed right-4 bottom-22 z-40 flex max-w-60 items-start gap-2 rounded-2xl rounded-br-sm bg-white py-3 pr-2 pl-4 text-sm shadow-marby ring-1 ring-marby-gold-soft/60 sm:right-6 sm:bottom-24">
-        <button type="button" @click="show()" class="text-left font-semibold text-marby-cocoa">
+         class="fixed right-4 bottom-22 z-40 flex max-w-60 items-start gap-2 rounded-2xl rounded-br-sm bg-white py-3 pr-2 pl-4 text-sm shadow-marby ring-1 ring-marby-line/60 sm:right-6 sm:bottom-24">
+        <button type="button" @click="show()" class="text-left font-semibold text-marby-dark">
             Hi! Have a question? We're happy to help.
         </button>
-        <button type="button" @click="dismissTeaser()" class="-mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-marby-muted hover:bg-marby-cream" aria-label="Dismiss">
+        <button type="button" @click="dismissTeaser()" class="-mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-marby-muted hover:bg-marby-light" aria-label="Dismiss">
             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
     </div>
@@ -30,7 +30,7 @@
              x-transition:enter="transition duration-250 ease-out" x-transition:enter-start="translate-y-4 opacity-0 sm:scale-95" x-transition:enter-end="translate-y-0 opacity-100 sm:scale-100"
              x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="translate-y-4 opacity-0"
              role="dialog" aria-modal="false" aria-labelledby="faq-chat-title"
-             class="fixed inset-x-3 bottom-22 z-40 flex max-h-[min(36rem,calc(100dvh-7rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl bg-marby-paper shadow-2xl ring-1 ring-marby-gold-soft/60 outline-none sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-96">
+             class="fixed inset-x-3 bottom-22 z-40 flex max-h-[min(36rem,calc(100dvh-7rem))] origin-bottom-right flex-col overflow-hidden rounded-3xl bg-marby-paper shadow-2xl ring-1 ring-marby-line/60 outline-none sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-96">
 
         {{-- Header --}}
         <header class="flex items-center gap-3 bg-marby-red px-4 py-3 text-white">
@@ -58,7 +58,7 @@
                         <p class="rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line"
                            :class="m.from === 'user'
                                ? 'rounded-br-sm bg-marby-red text-white'
-                               : 'rounded-bl-sm bg-white text-marby-ink ring-1 ring-marby-gold-soft/50'"
+                               : 'rounded-bl-sm bg-white text-marby-ink ring-1 ring-marby-line/50'"
                            x-text="m.text"></p>
                         <template x-if="m.link">
                             <a :href="m.link.url"
@@ -76,7 +76,7 @@
 
             {{-- Typing indicator --}}
             <div x-show="typing" class="flex justify-start" aria-hidden="true">
-                <div class="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-white px-4 py-3.5 ring-1 ring-marby-gold-soft/50">
+                <div class="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-white px-4 py-3.5 ring-1 ring-marby-line/50">
                     <span class="size-2 animate-bounce rounded-full bg-marby-muted/70 motion-reduce:animate-none"></span>
                     <span class="size-2 animate-bounce rounded-full bg-marby-muted/70 [animation-delay:150ms] motion-reduce:animate-none"></span>
                     <span class="size-2 animate-bounce rounded-full bg-marby-muted/70 [animation-delay:300ms] motion-reduce:animate-none"></span>
@@ -86,7 +86,7 @@
         </div>
 
         {{-- Quick replies --}}
-        <div x-show="idle" class="shrink-0 border-t border-marby-gold-soft/50 bg-white">
+        <div x-show="idle" class="shrink-0 border-t border-marby-line/50 bg-white">
             <div x-show="faqs.length" class="max-h-36 overflow-y-auto px-4 pt-3 pb-2 sm:max-h-44">
                 <p class="mb-2 text-xs font-semibold text-marby-muted">Choose a question:</p>
                 <div class="flex flex-wrap gap-2">
@@ -97,7 +97,7 @@
                     </template>
                 </div>
             </div>
-            <p class="border-t border-marby-gold-soft/30 px-4 py-2.5 text-xs text-marby-muted">
+            <p class="border-t border-marby-line/30 px-4 py-2.5 text-xs text-marby-muted">
                 Other concerns?
                 <a href="{{ route('contact') }}" class="font-bold text-marby-red underline underline-offset-2 hover:text-marby-red-deep">Contact us</a>
             </p>

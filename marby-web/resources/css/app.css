@@ -11,21 +11,21 @@
  * Brand tokens. Change colors here and every bg-marby-*, text-marby-*, border-marby-* class follows.
  */
 @theme {
+    /* Marby palette: logo red, white, soft grey, charcoal (from marbyfoodventures.com.ph) */
     --color-marby-red: #e11f26;
-    --color-marby-red-deep: #9e1419;
-    --color-marby-maroon: #6e0f13;
-    --color-marby-cream: #fbf3e7;
-    --color-marby-paper: #fffbf4;
-    --color-marby-gold: #d89b3d;
-    --color-marby-gold-soft: #e9c786;
-    --color-marby-ink: #2a1d15;
-    --color-marby-cocoa: #3a2a20;
-    --color-marby-muted: #8a7359;
+    --color-marby-red-deep: #b3161c;
+    --color-marby-dark: #231f20;
+    --color-marby-darker: #171415;
+    --color-marby-light: #f7f5f3;
+    --color-marby-paper: #ffffff;
+    --color-marby-line: #e8e3de;
+    --color-marby-ink: #3b3838;
+    --color-marby-muted: #7a7676;
 
     --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
     --font-sans: 'Karla Variable', ui-sans-serif, system-ui, sans-serif;
 
-    --shadow-marby: 0 18px 40px -18px rgb(110 15 19 / 0.35);
+    --shadow-marby: 0 18px 40px -18px rgb(35 31 32 / 0.35);
 }
 
 @layer base {
@@ -39,7 +39,7 @@
     }
 
     h1, h2, h3, h4 {
-        @apply font-serif text-marby-cocoa;
+        @apply font-serif text-marby-dark;
     }
 
     [x-cloak] {
@@ -53,7 +53,13 @@
     }
 
     .btn-marby {
-        @apply inline-flex items-center justify-center gap-2 rounded-full bg-marby-red px-6 py-3 text-sm font-bold tracking-wide text-white shadow-marby transition hover:bg-marby-red-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marby-red;
+        @apply relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-marby-red px-6 py-3 text-sm font-bold tracking-wide text-white shadow-marby transition duration-300 hover:-translate-y-0.5 hover:bg-marby-red-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marby-red;
+    }
+
+    /* Light sweep across buttons on hover */
+    .btn-marby::after {
+        content: '';
+        @apply pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-12 bg-white/25 opacity-0;
     }
 
     .btn-marby-outline {
@@ -61,7 +67,44 @@
     }
 
     .eyebrow {
-        @apply text-xs font-bold tracking-[0.2em] text-marby-gold uppercase;
+        @apply text-xs font-bold tracking-[0.2em] text-marby-red uppercase;
+    }
+
+    .eyebrow::before {
+        content: '// ';
+    }
+
+    /* Two overlapping photos with a red block behind them */
+    .img-twice {
+        @apply relative grid grid-cols-2 gap-4 sm:gap-6;
+    }
+
+    .img-twice::before {
+        content: '';
+        @apply absolute top-[12%] right-[22%] bottom-[12%] left-[22%] -z-10 rounded-2xl bg-marby-red;
+        box-shadow: 0 0 0 1.25rem var(--color-marby-light);
+    }
+
+    .img-twice > :last-child {
+        @apply mt-16 sm:mt-24;
+    }
+
+    /* Hero headline: each word sits in a mask and rises into place */
+    .word-mask {
+        @apply inline-block overflow-hidden pb-[0.08em] align-bottom;
+    }
+
+    .word-mask > span {
+        @apply inline-block;
+    }
+
+    /* Thin red bar at the very top that fills as you scroll (browsers with scroll timelines only) */
+    .scroll-progress {
+        @apply pointer-events-none fixed inset-x-0 top-0 z-[60] hidden h-[3px] origin-left bg-marby-red;
+    }
+
+    .btn-square {
+        @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full;
     }
 
     .prose-marby :where(p, ul, ol) {
@@ -150,6 +193,86 @@
         transition: transform 7s ease-out;
     }
 
+    /* Photo wipe: the element itself stays put, its images unmask from the bottom up */
+    .js [data-reveal='frame'] {
+        opacity: 1;
+        transform: none;
+    }
+
+    .js [data-reveal='frame'] > img {
+        clip-path: inset(100% 0 0 0 round 1rem);
+        transform: scale(1.08);
+        transition:
+            clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1),
+            transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .js [data-reveal='frame'] > img:last-child {
+        transition-delay: 0.25s;
+    }
+
+    .js [data-reveal='frame']::before {
+        opacity: 0;
+        transform: scale(0.6) rotate(-6deg);
+        transition:
+            opacity 0.6s ease 0.35s,
+            transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.35s;
+    }
+
+    .js [data-reveal='frame'].is-revealed > img,
+    .reveal-fallback [data-reveal='frame'] > img {
+        clip-path: inset(0 0 0 0 round 1rem);
+        transform: none;
+    }
+
+    .js [data-reveal='frame'].is-revealed::before,
+    .reveal-fallback [data-reveal='frame']::before {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Hero headline words */
+    .word-mask > span {
+        animation: marby-word-up 1s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+        animation-delay: var(--d, 0ms);
+    }
+
+    /* Button sweep */
+    .btn-marby:hover::after {
+        animation: marby-sweep 0.75s ease-out;
+    }
+
+    /* Slow decorative motion */
+    .anim-spin-slow {
+        animation: marby-spin 40s linear infinite;
+    }
+
+    .anim-bob {
+        animation: marby-float 6s ease-in-out infinite;
+    }
+
+    .group:hover .anim-wiggle {
+        animation: marby-wiggle 0.6s ease-in-out;
+    }
+
+    /* Hero slide timer on the active dot */
+    .hero-progress {
+        animation: marby-grow-x var(--hero-interval, 5000ms) linear both;
+    }
+
+    .hero-progress.is-paused {
+        animation-play-state: paused;
+    }
+
+    /* Scroll progress bar */
+    @supports (animation-timeline: scroll()) {
+        .scroll-progress {
+            display: block;
+            animation: marby-grow-x linear both;
+            animation-timeline: scroll(root);
+        }
+    }
+
     /* Soft pulse on the chat button until it is opened once */
     .anim-pulse-ring::after {
         content: '';
@@ -158,6 +281,65 @@
         border-radius: 9999px;
         box-shadow: 0 0 0 0 rgb(225 31 38 / 0.45);
         animation: marby-pulse 2.4s ease-out 3;
+    }
+}
+
+/* Smooth cross-fade between pages (Chrome, Edge, Safari). The header keeps its own transition name, so it stays still. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.35s;
+    }
+}
+
+@keyframes marby-word-up {
+    from {
+        transform: translate3d(0, 105%, 0);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@keyframes marby-sweep {
+    0% {
+        left: -50%;
+        opacity: 1;
+    }
+    100% {
+        left: 130%;
+        opacity: 1;
+    }
+}
+
+@keyframes marby-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes marby-wiggle {
+    0%, 100% {
+        transform: rotate(0);
+    }
+    25% {
+        transform: rotate(-12deg) scale(1.1);
+    }
+    75% {
+        transform: rotate(10deg) scale(1.1);
+    }
+}
+
+@keyframes marby-grow-x {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
     }
 }
 

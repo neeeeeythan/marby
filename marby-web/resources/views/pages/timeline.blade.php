@@ -2,6 +2,8 @@
     @include('partials.page-hero', [
         'eyebrow' => 'Our Story',
         'heading' => 'Company Timeline',
+        'current' => 'Our Story',
+        'bannerImage' => asset('images/banner-story.jpg'),
         'intro' => 'Nearly five decades of quality baking traditions, one milestone at a time.',
     ])
 
@@ -11,7 +13,9 @@
         @else
             <ol class="relative mx-auto max-w-5xl" role="list">
                 {{-- vertical line: left on mobile, centered on desktop --}}
-                <span class="absolute top-2 bottom-2 left-[1.15rem] w-0.5 bg-gradient-to-b from-marby-gold-soft via-marby-gold to-marby-red/60 md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
+                <span class="absolute top-2 bottom-2 left-[1.15rem] w-0.5 bg-marby-line md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
+                {{-- red fill that grows with scroll (full height without JS or with reduced motion) --}}
+                <span data-scroll-fill class="absolute top-2 bottom-2 left-[1.15rem] w-0.5 origin-top bg-gradient-to-b from-marby-red to-marby-red-deep md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></span>
 
                 @foreach ($events as $i => $event)
                     @php($right = $i % 2 === 1)
@@ -23,7 +27,7 @@
 
                         <div @class(['md:col-start-2' => $right, 'md:text-right' => ! $right])>
                             <p class="inline-block rounded-full bg-marby-red px-4 py-1 font-serif text-lg font-semibold text-white">{{ $event->year }}</p>
-                            <div class="mt-3 overflow-hidden rounded-3xl bg-white text-left ring-1 ring-marby-gold-soft/50 transition hover:shadow-marby">
+                            <div class="mt-3 overflow-hidden rounded-3xl bg-white text-left ring-1 ring-marby-line/50 transition hover:shadow-marby">
                                 @if ($event->imageUrl())
                                     <img src="{{ $event->imageUrl() }}" alt="{{ $event->title }}" loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover">
                                 @endif

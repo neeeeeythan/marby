@@ -5,6 +5,8 @@ import heroCarousel from './components/hero-carousel';
 import productBrowser from './components/product-browser';
 import faqChat from './components/faq-chat';
 import initReveal from './reveal';
+import initCountUp from './count-up';
+import initMotion from './motion';
 
 Alpine.plugin(focus);
 Alpine.plugin(collapse);
@@ -17,3 +19,5 @@ window.Alpine = Alpine;
 Alpine.start();
 
 initReveal();
+initCountUp();
+initMotion();

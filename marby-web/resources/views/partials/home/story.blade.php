@@ -1,21 +1,29 @@
-<section class="relative overflow-hidden bg-marby-maroon text-marby-cream">
-    <div class="container-marby grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-24">
-        <div data-reveal="left">
-            <p class="eyebrow !text-marby-gold-soft">Our Heritage</p>
-            <h2 class="mt-3 text-3xl font-semibold !text-white sm:text-4xl">Baking quality into every Filipino home.</h2>
-            <p class="mt-5 leading-relaxed text-marby-cream/85">For nearly five decades, Marby Food Ventures has been a trusted name in Filipino baking, combining traditional recipes with consistent quality. What began in 1976 continues today: honest ingredients, time-tested craft and products families return to again and again.</p>
-            <div class="mt-8 flex flex-wrap gap-3">
-                <a href="{{ route('about') }}" class="btn-marby !bg-white !text-marby-maroon hover:!bg-marby-cream">About Us</a>
-                <a href="{{ route('timeline') }}" class="inline-flex items-center gap-2 rounded-full border-2 border-white/40 px-6 py-2.5 text-sm font-bold text-white transition hover:border-white">See our timeline</a>
-            </div>
+{{-- About: two overlapping photos + heritage copy --}}
+<section class="container-marby py-20 sm:py-28">
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div data-reveal="frame" class="img-twice px-2 sm:px-6">
+            <img src="{{ asset('images/about.jpg') }}" alt="Marby peanut butter on toast" loading="lazy" decoding="async"
+                 class="aspect-[3/4] w-full rounded-2xl object-cover shadow-marby">
+            <img src="{{ $slides->get(1)?->imageUrl() ?? asset('images/og-image.jpg') }}" alt="Marby baked goods" loading="lazy" decoding="async"
+                 class="aspect-[3/4] w-full rounded-2xl object-cover shadow-marby">
         </div>
-        <div data-reveal="right" style="--reveal-delay:150ms" class="relative">
-            <img src="{{ asset('images/about.jpg') }}" alt="Marby products enjoyed at the table" loading="lazy" decoding="async"
-                 class="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-2xl">
-            <div class="anim-float absolute -bottom-6 left-6 flex flex-col items-center rounded-2xl bg-marby-gold px-6 py-4 text-marby-cocoa shadow-xl sm:-left-6">
-                <span class="font-serif text-3xl font-bold">1976</span>
-                <span class="text-xs font-bold tracking-wider uppercase">Est. &middot; Quality Baking</span>
-            </div>
+
+        <div data-reveal="right" style="--reveal-delay:150ms">
+            <p class="eyebrow">About Us</p>
+            <h2 class="mt-3 text-3xl leading-tight font-bold sm:text-5xl">Baking Quality Into Every Filipino Home</h2>
+            <p class="mt-6 leading-relaxed text-marby-muted">For nearly five decades, Marby Food Ventures has been a trusted name in Filipino baking, combining traditional recipes with consistent quality.</p>
+            <p class="mt-4 leading-relaxed text-marby-muted">What began in 1976 continues today: honest ingredients, time-tested craft and products families return to again and again.</p>
+
+            <ul class="mt-6 grid gap-3 text-sm font-semibold text-marby-dark sm:grid-cols-2" role="list">
+                @foreach (['Quality Ingredients', 'Traditional Recipes', 'Baked Since 1976', 'Loved by Filipino Families'] as $point)
+                    <li class="flex items-center gap-2">
+                        <svg class="size-4 shrink-0 text-marby-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></svg>
+                        {{ $point }}
+                    </li>
+                @endforeach
+            </ul>
+
+            <a href="{{ route('about') }}" class="btn-marby mt-8 px-8 py-3.5">Read More</a>
         </div>
     </div>
 </section>

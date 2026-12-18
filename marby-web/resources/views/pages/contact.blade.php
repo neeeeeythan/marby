@@ -1,7 +1,9 @@
 <x-layouts.app page="contact" :breadcrumbs="[['name' => 'Contact', 'url' => route('contact')]]">
     @include('partials.page-hero', [
         'eyebrow' => 'Contact',
-        'heading' => 'Get in touch',
+        'heading' => 'Get in Touch',
+        'current' => 'Contact',
+        'bannerImage' => asset('images/banner-contact.jpg'),
         'intro' => 'Questions about our products, distribution or bulk orders? Send us a message and our team will get back to you.',
     ])
 
@@ -9,7 +11,7 @@
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
             {{-- Details --}}
             <aside data-reveal="left" class="space-y-6 lg:col-span-5">
-                <div class="rounded-3xl bg-marby-cream p-6 ring-1 ring-marby-gold-soft/50 sm:p-8">
+                <div class="rounded-3xl bg-marby-light p-6 ring-1 ring-marby-line/50 sm:p-8">
                     <h2 class="text-2xl font-semibold">Contact details</h2>
                     <ul class="mt-6 space-y-5" role="list">
                         @if ($settings['contact_phone'])
@@ -18,7 +20,7 @@
                                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.49a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
                                 </span>
                                 <div>
-                                    <p class="text-sm font-bold text-marby-cocoa">Phone</p>
+                                    <p class="text-sm font-bold text-marby-dark">Phone</p>
                                     <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['contact_phone']) }}" class="text-marby-ink hover:text-marby-red">{{ $settings['contact_phone'] }}</a>
                                 </div>
                             </li>
@@ -29,7 +31,7 @@
                                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                 </span>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-bold text-marby-cocoa">Email</p>
+                                    <p class="text-sm font-bold text-marby-dark">Email</p>
                                     <a href="mailto:{{ $settings['contact_email'] }}" class="break-all text-marby-ink hover:text-marby-red">{{ $settings['contact_email'] }}</a>
                                 </div>
                             </li>
@@ -40,7 +42,7 @@
                                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.66 16.66L13.41 20.9a2 2 0 01-2.83 0l-4.24-4.24a8 8 0 1111.32 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 </span>
                                 <div>
-                                    <p class="text-sm font-bold text-marby-cocoa">Address</p>
+                                    <p class="text-sm font-bold text-marby-dark">Address</p>
                                     <p class="whitespace-pre-line">{{ $settings['contact_address'] }}</p>
                                 </div>
                             </li>
@@ -48,8 +50,8 @@
                     </ul>
 
                     @if ($settings['facebook_url'] || $settings['instagram_url'])
-                        <div class="mt-8 border-t border-marby-gold-soft/60 pt-6">
-                            <p class="text-sm font-bold text-marby-cocoa">Follow us</p>
+                        <div class="mt-8 border-t border-marby-line/60 pt-6">
+                            <p class="text-sm font-bold text-marby-dark">Follow us</p>
                             <div class="mt-3 flex flex-wrap gap-3">
                                 @if ($settings['facebook_url'])
                                     <a href="{{ $settings['facebook_url'] }}" target="_blank" rel="noopener" class="btn-marby-outline !py-2">Facebook</a>
@@ -63,7 +65,7 @@
                 </div>
 
                 @if ($mapSrc)
-                    <div class="overflow-hidden rounded-3xl ring-1 ring-marby-gold-soft/50">
+                    <div class="overflow-hidden rounded-3xl ring-1 ring-marby-line/50">
                         <iframe src="{{ $mapSrc }}" title="Map showing the Marby location" class="aspect-video w-full border-0 lg:aspect-[4/3]"
                                 loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                     </div>
@@ -72,7 +74,7 @@
 
             {{-- Form --}}
             <div data-reveal="right" style="--reveal-delay:120ms" class="lg:col-span-7">
-                <div id="contact-form" class="scroll-mt-28 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-marby-gold-soft/50 sm:p-10">
+                <div id="contact-form" class="scroll-mt-28 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-marby-line/50 sm:p-10">
                     <h2 class="text-2xl font-semibold sm:text-3xl">Send us a message</h2>
                     <p class="mt-2 text-sm text-marby-muted">Fields marked <span class="text-marby-red">*</span> are required.</p>
 

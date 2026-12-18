@@ -121,6 +121,8 @@
         Skip to content
     </a>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     @include('partials.header')
 
     <main id="main" class="flex-1">

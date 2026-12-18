@@ -5,6 +5,7 @@ namespace App\Providers\Filament;
 use App\Filament\Support\InitialsAvatarProvider;
 use App\Http\Middleware\SecurityHeaders;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -15,11 +16,13 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Support\Icons\Heroicon;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -46,6 +49,15 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('images/logo.png'))
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
+            // Same look as the website: theme in resources/css/filament/admin/theme.css, fonts bundled there.
+            ->viteTheme('resources/css/filament/admin/theme.css')
+            ->font('Karla Variable', provider: LocalFontProvider::class)
+            ->renderHook(PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE, fn () => new HtmlString(
+                '<p class="-mt-2 text-center text-sm text-gray-500 dark:text-gray-400">Sign in to manage the Marby website.</p>'
+            ))
+            ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, fn () => new HtmlString(
+                '<p class="marby-login-footer"><a href="'.e(url('/')).'">&larr; Back to the website</a> &middot; &copy; '.now()->year.' Marby Food Ventures</p>'
+            ))
             ->colors([
                 // Marby red. 500 and 600 are pinned so white button text passes WCAG AA contrast;
                 // otherwise Filament falls back to a pale button with dark text.

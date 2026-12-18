@@ -1,7 +1,9 @@
 <x-layouts.app page="about" :breadcrumbs="[['name' => 'About Us', 'url' => route('about')]]">
     @include('partials.page-hero', [
         'eyebrow' => 'About Us',
-        'heading' => 'Baking quality since 1976',
+        'heading' => 'Baking Quality Since 1976',
+        'current' => 'About Us',
+        'bannerImage' => asset('images/banner-about.jpg'),
         'intro' => 'The story, people and traditions behind every Marby product.',
     ])
 
@@ -25,7 +27,7 @@
                             <span class="text-xs font-bold tracking-wider uppercase">Established</span>
                         </div>
                     </div>
-                    <div class="mt-12 rounded-3xl bg-marby-cream p-6 ring-1 ring-marby-gold-soft/50">
+                    <div class="mt-12 rounded-3xl bg-marby-light p-6 ring-1 ring-marby-line/50">
                         <h2 class="text-xl font-semibold">See how we grew</h2>
                         <p class="mt-2 text-sm text-marby-muted">Follow the milestones that shaped Marby, from our first bakery to today.</p>
                         <a href="{{ route('timeline') }}" class="btn-marby mt-5">View our timeline</a>

@@ -6,7 +6,7 @@
 
         {{-- Backdrop --}}
         <div x-show="open" x-transition.opacity.duration.300ms
-             class="absolute inset-0 bg-marby-cocoa/70 backdrop-blur-sm"
+             class="absolute inset-0 bg-marby-dark/70 backdrop-blur-sm"
              @click="close()" aria-hidden="true"></div>
 
         {{-- Panel --}}
@@ -23,15 +23,15 @@
              class="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-[1.75rem] bg-marby-paper shadow-2xl sm:rounded-[1.75rem]">
 
             {{-- Header bar --}}
-            <div class="flex items-center gap-3 border-b border-marby-gold-soft/40 px-5 py-4 sm:px-7">
+            <div class="flex items-center gap-3 border-b border-marby-line/40 px-5 py-4 sm:px-7">
                 <button type="button" x-show="product" @click="back()"
-                        class="-ml-2 inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold text-marby-red hover:bg-marby-cream">
+                        class="-ml-2 inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-bold text-marby-red hover:bg-marby-light">
                     <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
                     <span>Back<span class="sr-only"> to <span x-text="category?.name"></span></span></span>
                 </button>
                 <p x-show="! product" class="eyebrow">Our Products</p>
                 <button type="button" @click="close()"
-                        class="-mr-2 ml-auto inline-flex size-10 items-center justify-center rounded-full text-marby-cocoa hover:bg-marby-cream"
+                        class="-mr-2 ml-auto inline-flex size-10 items-center justify-center rounded-full text-marby-dark hover:bg-marby-light"
                         aria-label="Close">
                     <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
@@ -63,14 +63,14 @@
                                     <template x-for="item in items" :key="item.slug">
                                         <li>
                                             <button type="button" @click="openProduct(item.slug)"
-                                                    class="group flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white text-left ring-1 ring-marby-gold-soft/50 transition hover:-translate-y-0.5 hover:shadow-marby focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marby-red">
-                                                <span class="flex aspect-[4/3] w-full items-center justify-center bg-marby-cream p-3 lg:aspect-[16/9]">
+                                                    class="group flex h-full w-full flex-col overflow-hidden rounded-2xl bg-white text-left ring-1 ring-marby-line/50 transition hover:-translate-y-0.5 hover:shadow-marby focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marby-red">
+                                                <span class="flex aspect-[4/3] w-full items-center justify-center bg-marby-light p-3 lg:aspect-[16/9]">
                                                     <img x-show="item.image" :src="item.image" alt="" loading="lazy" decoding="async"
                                                          class="max-h-full max-w-full object-contain transition duration-500 group-hover:scale-105">
                                                     <img x-show="! item.image" src="{{ asset('images/logo.png') }}" alt="" class="w-1/3 opacity-30">
                                                 </span>
                                                 <span class="flex flex-1 flex-col gap-0.5 p-3 sm:p-4">
-                                                    <span class="font-serif font-semibold leading-snug text-marby-cocoa sm:text-lg" x-text="item.name"></span>
+                                                    <span class="font-serif font-semibold leading-snug text-marby-dark sm:text-lg" x-text="item.name"></span>
                                                     <span class="text-xs text-marby-muted sm:text-sm" x-text="item.unit" x-show="item.unit"></span>
                                                     <span class="mt-auto pt-2 text-sm font-bold text-marby-red" x-text="item.price" x-show="item.price"></span>
                                                 </span>
@@ -85,21 +85,21 @@
                     {{-- Pager --}}
                     <div x-show="pages.length > 1" class="mt-6 flex items-center justify-between gap-4">
                         <button type="button" @click="prevPage()" :disabled="page === 0"
-                                class="inline-flex size-11 items-center justify-center rounded-full border border-marby-gold-soft bg-white text-marby-cocoa transition hover:border-marby-red hover:text-marby-red disabled:pointer-events-none disabled:opacity-40"
+                                class="inline-flex size-11 items-center justify-center rounded-full border border-marby-line bg-white text-marby-dark transition hover:border-marby-red hover:text-marby-red disabled:pointer-events-none disabled:opacity-40"
                                 aria-label="Previous products">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
                         </button>
                         <div class="flex items-center gap-2">
                             <template x-for="(items, p) in pages" :key="'dot-' + p">
                                 <button type="button" @click="page = p"
-                                        class="h-2.5 rounded-full bg-marby-gold-soft transition-all"
+                                        class="h-2.5 rounded-full bg-marby-line transition-all"
                                         :class="page === p ? 'w-7 !bg-marby-red' : 'w-2.5'"
                                         :aria-label="`Page ${p + 1} of ${pages.length}`"
                                         :aria-current="(page === p).toString()"></button>
                             </template>
                         </div>
                         <button type="button" @click="nextPage()" :disabled="page >= pages.length - 1"
-                                class="inline-flex size-11 items-center justify-center rounded-full border border-marby-gold-soft bg-white text-marby-cocoa transition hover:border-marby-red hover:text-marby-red disabled:pointer-events-none disabled:opacity-40"
+                                class="inline-flex size-11 items-center justify-center rounded-full border border-marby-line bg-white text-marby-dark transition hover:border-marby-red hover:text-marby-red disabled:pointer-events-none disabled:opacity-40"
                                 aria-label="Next products">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
                         </button>
@@ -110,7 +110,7 @@
                 {{-- DETAIL VIEW --}}
                 <template x-if="product">
                     <article class="grid gap-6 px-5 pt-5 pb-8 sm:px-7 sm:pt-6 md:grid-cols-2 md:gap-10">
-                        <div class="flex aspect-square items-center justify-center rounded-3xl bg-marby-cream p-6">
+                        <div class="flex aspect-square items-center justify-center rounded-3xl bg-marby-light p-6">
                             <img x-show="product.image" :src="product.image" :alt="product.name" class="max-h-full max-w-full object-contain">
                             <img x-show="! product.image" src="{{ asset('images/logo.png') }}" alt="" class="w-1/3 opacity-30">
                         </div>
@@ -123,8 +123,8 @@
 
                             <p x-show="product.description" class="mt-5 leading-relaxed whitespace-pre-line" x-text="product.description"></p>
 
-                            <div x-show="product.ingredients" class="mt-6 rounded-2xl bg-marby-cream p-5">
-                                <h3 class="text-sm font-bold tracking-wider text-marby-cocoa uppercase font-sans">Ingredients</h3>
+                            <div x-show="product.ingredients" class="mt-6 rounded-2xl bg-marby-light p-5">
+                                <h3 class="text-sm font-bold tracking-wider text-marby-dark uppercase font-sans">Ingredients</h3>
                                 <p class="mt-2 text-sm leading-relaxed whitespace-pre-line text-marby-ink/80" x-text="product.ingredients"></p>
                             </div>
 

@@ -14,10 +14,10 @@
     $classes = 'mt-1.5 block w-full rounded-2xl border bg-white px-4 py-3 text-marby-ink placeholder:text-marby-muted/60 transition focus:outline-none focus:ring-4 '
         .($hasError
             ? 'border-marby-red focus:border-marby-red focus:ring-marby-red/15'
-            : 'border-marby-gold-soft focus:border-marby-red focus:ring-marby-red/15');
+            : 'border-marby-line focus:border-marby-red focus:ring-marby-red/15');
 @endphp
 <div {{ $attributes->only('class') }}>
-    <label for="{{ $id }}" class="text-sm font-bold text-marby-cocoa">
+    <label for="{{ $id }}" class="text-sm font-bold text-marby-dark">
         {{ $label }}
         @if ($required)
             <span class="text-marby-red" aria-hidden="true">*</span>

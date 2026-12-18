@@ -69,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         View::composer('partials.footer', function ($view) {
-            $view->with('footerCategories', Category::query()->active()->ordered()->get(['id', 'name', 'slug']));
+            $view->with('footerCategories', Category::query()->active()->ordered()->get(['id', 'name', 'slug', 'image']));
         });
     }
 }

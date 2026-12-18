@@ -1,0 +1,279 @@
+/*
+ * Marby admin theme: same palette and fonts as the public site.
+ * Built by Vite and loaded through ->viteTheme() in AdminPanelProvider.
+ */
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/karla';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../app/Providers/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+:root {
+    --marby-red: #e11f26;
+    --marby-dark: #231f20;
+    --marby-darker: #171415;
+    --marby-light: #f7f5f3;
+    --marby-line: #e8e3de;
+    --marby-serif: 'Fraunces Variable', Georgia, serif;
+}
+
+/* ---------- Page background ---------- */
+html:not(.dark) .fi-body {
+    background-color: var(--marby-light);
+}
+
+/* ---------- Top bar: charcoal with a red line on top, like the website header ---------- */
+.fi-body .fi-topbar {
+    background-color: var(--marby-dark);
+    box-shadow: inset 0 3px 0 var(--marby-red);
+}
+
+.fi-topbar .fi-icon-btn {
+    color: rgb(255 255 255 / 0.7);
+
+    &:hover {
+        color: #fff;
+        background-color: rgb(255 255 255 / 0.08);
+    }
+}
+
+/* Global search on the dark bar */
+.fi-topbar .fi-input-wrp {
+    background-color: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+
+    &:focus-within {
+        box-shadow: inset 0 0 0 2px var(--marby-red);
+    }
+
+    & .fi-input {
+        color: #fff;
+
+        &::placeholder {
+            color: rgb(255 255 255 / 0.45);
+        }
+    }
+
+    & .fi-icon {
+        color: rgb(255 255 255 / 0.5);
+    }
+}
+
+/* ---------- Sidebar: charcoal, red pill for the current page ---------- */
+.fi-body .fi-sidebar,
+.fi-body .fi-sidebar-header {
+    background-color: var(--marby-dark);
+    box-shadow: none;
+}
+
+.fi-sidebar-nav {
+    scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    color: rgb(255 255 255 / 0.4);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-group-collapse-btn,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn .fi-icon,
+.fi-sidebar .fi-icon-btn {
+    color: rgb(255 255 255 / 0.4);
+}
+
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:hover {
+    background-color: rgb(255 255 255 / 0.06);
+}
+
+.fi-sidebar .fi-sidebar-item-btn {
+    transition:
+        background-color 0.2s,
+        transform 0.2s;
+
+    & > .fi-icon {
+        color: rgb(255 255 255 / 0.45);
+        transition: color 0.2s;
+    }
+}
+
+.fi-sidebar .fi-sidebar-item-label {
+    color: rgb(255 255 255 / 0.78);
+}
+
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover {
+    background-color: rgb(255 255 255 / 0.06);
+    transform: translateX(2px);
+
+    & > .fi-icon {
+        color: var(--marby-red);
+    }
+
+    & > .fi-sidebar-item-label {
+        color: #fff;
+    }
+}
+
+.fi-body .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--marby-red);
+    box-shadow: 0 10px 24px -12px rgb(225 31 38 / 0.8);
+    transform: none;
+
+    & > .fi-icon,
+    & > .fi-sidebar-item-label {
+        color: #fff;
+    }
+}
+
+.fi-sidebar .fi-sidebar-footer,
+.fi-sidebar .fi-sidebar-header-controls::after {
+    border-color: rgb(255 255 255 / 0.08);
+}
+
+/* ---------- Headings in the site's serif ---------- */
+.fi-header-heading,
+.fi-simple-header-heading,
+.marby-serif {
+    font-family: var(--marby-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Cards ---------- */
+html:not(.dark) {
+    & .fi-section,
+    & .fi-ta-ctn,
+    & .fi-wi-stats-overview-stat {
+        box-shadow:
+            0 1px 2px rgb(35 31 32 / 0.04),
+            0 0 0 1px var(--marby-line);
+    }
+}
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: 1rem;
+}
+
+/* Stat cards: red icon, serif number, lift on hover */
+.fi-wi-stats-overview-stat {
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+
+    & .fi-wi-stats-overview-stat-label-ctn .fi-icon {
+        color: var(--marby-red);
+    }
+
+    & .fi-wi-stats-overview-stat-value {
+        font-family: var(--marby-serif);
+        font-size: 2.25rem;
+    }
+}
+
+a.fi-wi-stats-overview-stat:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 36px -18px rgb(35 31 32 / 0.35),
+        0 0 0 1px var(--marby-red);
+}
+
+/* Pill buttons in page headers, forms, modals and the login card, like the website */
+.fi-header .fi-btn,
+.fi-sc-actions .fi-btn,
+.fi-modal-footer-actions .fi-btn,
+.fi-simple-main .fi-btn {
+    border-radius: 9999px;
+    padding-inline: 1.25rem;
+}
+
+/* Warm hover on table rows */
+html:not(.dark) .fi-ta-row:hover {
+    background-color: #fcfaf8;
+}
+
+/* ---------- Login and other sign-in pages ---------- */
+.fi-simple-layout {
+    background:
+        linear-gradient(160deg, rgb(23 20 21 / 0.78), rgb(23 20 21 / 0.9)),
+        url('/images/banner-about.jpg') center / cover no-repeat;
+}
+
+.fi-simple-main {
+    border-top: 4px solid var(--marby-red);
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+
+    @media (min-width: 640px) {
+        border-radius: 1.25rem;
+    }
+}
+
+.marby-login-footer {
+    padding: 0 1rem 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.6);
+
+    & a {
+        color: #fff;
+        font-weight: 600;
+
+        &:hover {
+            color: var(--marby-red);
+        }
+    }
+}
+
+/* ---------- Motion (off for reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .fi-main {
+        animation: marby-admin-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .fi-simple-main {
+        animation: marby-admin-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .fi-wi-stats-overview-stat {
+        animation: marby-admin-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+        &:nth-child(2) {
+            animation-delay: 80ms;
+        }
+
+        &:nth-child(3) {
+            animation-delay: 160ms;
+        }
+    }
+
+    .marby-welcome-art {
+        animation: marby-admin-bob 6s ease-in-out infinite;
+    }
+}
+
+@keyframes marby-admin-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes marby-admin-bob {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}

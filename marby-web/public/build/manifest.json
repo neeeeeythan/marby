@@ -20,7 +20,7 @@
     "src": "node_modules/@fontsource-variable/karla/files/karla-latin-wght-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-B3r9E0TR.css",
+    "file": "assets/app-Ulcti3V9.css",
     "name": "app",
     "names": [
       "app.css"
@@ -35,8 +35,24 @@
       "assets/karla-latin-wght-normal-C3-ma4ov.woff2"
     ]
   },
+  "resources/css/filament/admin/theme.css": {
+    "file": "assets/theme-BVUtpJ_G.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/css/filament/admin/theme.css",
+    "isEntry": true,
+    "assets": [
+      "assets/fraunces-vietnamese-wght-normal-CnvboYUG.woff2",
+      "assets/fraunces-latin-ext-wght-normal-Ca2vKHc0.woff2",
+      "assets/fraunces-latin-wght-normal-ukD16Tqj.woff2",
+      "assets/karla-latin-ext-wght-normal-Dq0rrjgs.woff2",
+      "assets/karla-latin-wght-normal-C3-ma4ov.woff2"
+    ]
+  },
   "resources/js/app.js": {
-    "file": "assets/app-BIawfTuG.js",
+    "file": "assets/app-Rr8NIkTr.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

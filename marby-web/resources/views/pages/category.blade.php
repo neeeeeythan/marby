@@ -43,23 +43,13 @@
         <script type="application/ld+json" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">{!! json_encode($itemList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     </x-slot:head>
 
-    <section class="bg-marby-cream">
-        <div class="container-marby py-12 sm:py-16">
-            <nav aria-label="Breadcrumb" class="anim-in text-sm">
-                <ol class="flex flex-wrap items-center gap-1.5 text-marby-muted" role="list">
-                    <li><a href="{{ route('home') }}" class="hover:text-marby-red">Home</a></li>
-                    <li aria-hidden="true">/</li>
-                    <li><a href="{{ route('home') }}#products" class="hover:text-marby-red">Products</a></li>
-                    <li aria-hidden="true">/</li>
-                    <li aria-current="page" class="font-semibold text-marby-cocoa">{{ $category->name }}</li>
-                </ol>
-            </nav>
-            <h1 style="--d:80ms" class="anim-in mt-4 text-4xl font-semibold sm:text-5xl">{{ $category->name }}</h1>
-            <p style="--d:160ms" class="anim-in mt-3 text-marby-muted">
-                {{ $products->count() }} {{ Str::plural('product', $products->count()) }} from the Marby bakery.
-            </p>
-        </div>
-    </section>
+    @include('partials.page-hero', [
+        'eyebrow' => 'Our Products',
+        'heading' => $category->name,
+        'intro' => $products->count().' '.Str::plural('product', $products->count()).' from the Marby bakery.',
+        'bannerImage' => asset('images/banner-products.jpg'),
+        'crumbs' => [['Products', route('home').'#products']],
+    ])
 
     <section class="container-marby py-12 sm:py-16">
         @if ($products->isEmpty())
@@ -68,13 +58,13 @@
             <ul data-reveal-stagger class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
                 @foreach ($products as $product)
                     <li id="{{ $product->slug }}" class="scroll-mt-24">
-                        <article class="flex h-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-marby-gold-soft/50">
-                            <div class="flex aspect-[4/3] items-center justify-center bg-marby-cream p-5">
+                        <article class="group flex h-full flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-marby-line/50 transition duration-300 hover:-translate-y-1 hover:shadow-marby">
+                            <div class="flex aspect-[4/3] items-center justify-center bg-marby-light p-5">
                                 @if ($product->imageUrl())
                                     <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}"
                                          width="1200" height="900"
                                          @if ($loop->index >= 3) loading="lazy" @endif decoding="async"
-                                         class="h-auto max-h-full w-auto max-w-full object-contain">
+                                         class="h-auto max-h-full w-auto max-w-full object-contain transition duration-500 group-hover:scale-105">
                                 @else
                                     <img src="{{ asset('images/logo.png') }}" alt="" width="200" height="200" loading="lazy" class="w-1/3 opacity-30">
                                 @endif
@@ -88,7 +78,7 @@
                                     <p class="text-sm leading-relaxed">{{ $product->description }}</p>
                                 @endif
                                 @if ($product->ingredients)
-                                    <p class="text-sm leading-relaxed text-marby-muted"><span class="font-semibold text-marby-cocoa">Ingredients:</span> {{ $product->ingredients }}</p>
+                                    <p class="text-sm leading-relaxed text-marby-muted"><span class="font-semibold text-marby-dark">Ingredients:</span> {{ $product->ingredients }}</p>
                                 @endif
                                 @if ($product->displayPrice())
                                     <p class="mt-auto pt-2 text-lg font-bold text-marby-red">{{ $product->displayPrice() }}</p>
@@ -101,7 +91,7 @@
         @endif
 
         @if ($otherCategories->isNotEmpty())
-            <div data-reveal class="mt-16 border-t border-marby-gold-soft/50 pt-10">
+            <div data-reveal class="mt-16 border-t border-marby-line/50 pt-10">
                 <h2 class="text-2xl font-semibold">More from Marby</h2>
                 <ul class="mt-5 flex flex-wrap gap-3" role="list">
                     @foreach ($otherCategories as $other)

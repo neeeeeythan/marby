@@ -12,7 +12,7 @@
         @vite(['resources/css/app.css'])
     @endif
 </head>
-<body class="flex min-h-screen items-center justify-center bg-marby-cream px-6 py-16 text-center">
+<body class="flex min-h-screen items-center justify-center bg-marby-light px-6 py-16 text-center">
     <main class="max-w-lg">
         <a href="{{ url('/') }}" class="inline-block">
             <img src="{{ asset('images/logo.png') }}" alt="{{ config('app.name') }}" width="96" height="96" class="mx-auto h-24 w-auto">
